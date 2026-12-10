@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay Globoventure LLC - Checkout</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #1a1f36;
+      min-height: 100vh;
+    }
+
+    .checkout-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Left Summary Column */
+    .left-panel {
+      padding: 44px 56px 44px 10%;
+      background: #ffffff;
+      border-right: 1px solid #eef1f6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .merchant-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .back-arrow {
+      color: #697386;
+      text-decoration: none;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .merchant-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f6f9fc;
+      border: 1px solid #e3e8ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #3c4257;
+    }
+
+    .merchant-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1f36;
+    }
+
+    .pay-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #4f566b;
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1f36;
+      margin-bottom: 10px;
+    }
+
+    .currency-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .currency-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #e3e8ee;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1f36;
+      transition: all 0.15s ease;
+      text-align: left;
+      min-height: 46px;
+    }
+
+    .currency-btn.active {
+      background: #ffffff;
+      border-color: #1a1f36;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .flag-img {
+      width: 24px;
+      height: 16px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .rate-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: #4f566b;
+      margin-bottom: 8px;
+      min-height: 16px;
+    }
+
+    .currency-note {
+      font-size: 12px;
+      color: #697386;
+      margin-bottom: 34px;
+    }
+
+    .amount-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+
+    .amount-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1f36;
+    }
+
+    .amount-sub {
+      font-size: 12px;
+      color: #697386;
+      margin-top: 4px;
+    }
+
+    .amount-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1f36;
+      white-space: nowrap;
+    }
+
+    /* Right Payment Column - Matching Reference Layout */
+    .right-panel {
+      padding: 40px 10% 48px 56px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      max-width: 620px;
+      width: 100%;
+    }
+
+    .express-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .apple-pay-btn {
+      height: 44px;
+      border-radius: 6px;
+      border: none;
+      background: #000000;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .link-pay-btn {
+      height: 44px;
+      border-radius: 6px;
+      border: none;
+      background: #00d66f;
+      color: #06281e;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #697386;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-bottom: 20px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #e3e8ee;
+    }
+
+    .divider:not(:empty)::before {
+      margin-right: 12px;
+    }
+
+    .divider:not(:empty)::after {
+      margin-left: 12px;
+    }
+
+    .contact-heading {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1f36;
+      margin-bottom: 14px;
+    }
+
+    .payment-heading {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1f36;
+      margin-bottom: 14px;
+      margin-top: 4px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3c4257;
+      margin-bottom: 6px;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid #d8dee6;
+      font-size: 14px;
+      color: #1a1f36;
+      background: #ffffff;
+      outline: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control::placeholder,
+    .card-row-top input::placeholder,
+    .expiry-cell input::placeholder,
+    .cvc-cell input::placeholder {
+      color: #8792a2;
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      border-color: #0570de;
+      box-shadow: 0 0 0 3px rgba(5, 112, 222, 0.15);
+    }
+
+    .input-error {
+      border-color: #df1b41 !important;
+      box-shadow: 0 0 0 3px rgba(223, 27, 65, 0.14) !important;
+    }
+
+    .error-msg {
+      color: #df1b41;
+      font-size: 12px;
+      margin-top: 5px;
+      min-height: 15px;
+    }
+
+    /* Outer Payment Method Wrapper like Reference */
+    .payment-method-card {
+      border: 1px solid #e3e8ee;
+      border-radius: 8px;
+      padding: 18px 16px 14px;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .method-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1f36;
+    }
+
+    .card-box {
+      border: 1px solid #d8dee6;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card-box.invalid {
+      border-color: #df1b41;
+      box-shadow: 0 0 0 3px rgba(223, 27, 65, 0.12);
+    }
+
+    .card-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 12px;
+      border-bottom: 1px solid #d8dee6;
+      gap: 8px;
+    }
+
+    .card-row-top input {
+      border: none;
+      height: 42px;
+      width: 100%;
+      min-width: 110px;
+      font-size: 14px;
+      outline: none;
+      color: #1a1f36;
+      background: transparent;
+    }
+
+    .card-logos {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+      border-radius: 3px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .brand-badge.active {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .brand-badge.dimmed {
+      opacity: 0.3;
+    }
+
+    .card-row-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .expiry-cell,
+    .cvc-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 12px;
+      height: 42px;
+    }
+
+    .expiry-cell {
+      border-right: 1px solid #d8dee6;
+    }
+
+    .expiry-cell input,
+    .cvc-cell input {
+      border: none;
+      width: 100%;
+      height: 100%;
+      font-size: 14px;
+      outline: none;
+      color: #1a1f36;
+      background: transparent;
+    }
+
+    .cvc-icon {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 22px;
+      font-size: 13px;
+      color: #3c4257;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .pay-submit-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 6px;
+      background: #0074d4;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 116, 212, 0.28);
+      transition: background 0.15s ease;
+    }
+
+    .pay-submit-btn:hover {
+      background: #0062b3;
+    }
+
+    .footer-meta {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #697386;
+    }
+
+    .footer-meta a {
+      color: #697386;
+      text-decoration: none;
+    }
+
+    .footer-meta a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .checkout-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .left-panel {
+        padding: 28px 20px;
+        border-right: none;
+        border-bottom: 1px solid #eef1f6;
+      }
+      .right-panel {
+        padding: 28px 20px 40px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-wrapper">
+    <!-- Left Summary Column -->
+    <div class="left-panel">
+      <div class="merchant-header">
+        <a href="#" class="back-arrow">&larr;</a>
+        <div class="merchant-icon">🏪</div>
+        <div class="merchant-name">Globoventure LLC</div>
+      </div>
+
+      <div class="pay-title">Pay Globoventure LLC</div>
+
+      <div class="section-label">Choose currency</div>
+      <div class="currency-grid">
+        <button type="button" class="currency-btn active" id="localCurrencyBtn" onclick="selectCurrencyBox('local')">
+          <img id="localFlag" class="flag-img" src="https://flagcdn.com/w40/bd.png" alt="Flag" />
+          <span id="localCurrencyText">BDT 0.00</span>
+        </button>
+
+        <button type="button" class="currency-btn" id="usdCurrencyBtn" onclick="selectCurrencyBox('usd')">
+          <img id="usdFlag" class="flag-img" src="https://flagcdn.com/w40/us.png" alt="US Flag" />
+          <span id="usdCurrencyText">$0.00</span>
+        </button>
+      </div>
+
+      <div class="rate-text" id="exchangeRateText">1 USD = 129.6600 BDT</div>
+      <div class="currency-note">Your bank may apply exchange rates and fees.</div>
+
+      <div class="amount-summary">
+        <div>
+          <div class="amount-label">Please pay the below amount</div>
+          <div class="amount-sub">Payment with Stripe</div>
+        </div>
+        <div class="amount-value" id="summaryAmount">BDT 0.00</div>
+      </div>
+    </div>
+
+    <!-- Right Payment Column -->
+    <form class="right-panel" id="checkoutForm" onsubmit="handleCheckout(event)" novalidate>
+      <div class="express-row">
+        <button type="button" class="apple-pay-btn" onclick="quickPay('Apple Pay')">
+          <svg width="15" height="18" viewBox="0 0 170 170" fill="#ffffff">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.79-11.77-14.29-5.01-7.82-9.12-16.89-12.33-27.22-3.21-10.33-4.82-20.06-4.82-29.18 0-11.49 2.75-20.89 8.25-28.21 5.5-7.32 12.44-11.08 20.82-11.28 4.12 0 9.01 1.24 14.66 3.71 5.65 2.47 9.28 3.72 10.89 3.75 1.37 0 5.38-1.45 12.03-4.36 6.65-2.91 12.23-4.18 16.74-3.81 12.41 1 21.74 5.91 27.99 14.73-11.1 6.73-16.57 16.14-16.41 28.24.16 9.57 3.68 17.54 10.56 23.91 4.92 4.58 10.67 7.45 17.25 8.61-1.39 4.24-2.96 8.35-4.7 12.33zM119.22 31.94c0 7.46-2.73 14.43-8.18 20.9-6.57 7.66-14.52 12.08-23.13 11.39-.11-.91-.17-1.88-.17-2.92 0-7.16 3.12-14.84 8.66-21.08 2.77-3.14 6.29-5.75 10.56-7.83 4.27-2.08 8.31-3.22 12.12-3.42.09 1 .14 1.99.14 2.96z"/>
+          </svg>
+          <span>Pay</span>
+        </button>
+
+        <button type="button" class="link-pay-btn" onclick="quickPay('Link')">
+          <span>&gt; link</span>
+        </button>
+      </div>
+
+      <div class="divider">OR</div>
+
+      <div class="contact-heading">Contact information</div>
+
+      <div class="field-group">
+        <label class="field-label" for="email">Email *</label>
+        <input type="email" id="email" class="input-control" placeholder="you@example.com" required />
+        <div class="error-msg" id="emailError"></div>
+      </div>
+
+      <div class="payment-heading">Payment method</div>
+
+      <div class="payment-method-card">
+        <div class="method-header">
+          <svg width="20" height="15" viewBox="0 0 22 16" fill="none">
+            <rect x="1" y="1" width="20" height="14" rx="2.5" stroke="#1A1F36" stroke-width="1.6" />
+            <line x1="1.5" y1="5.5" x2="20.5" y2="5.5" stroke="#1A1F36" stroke-width="1.6" />
+          </svg>
+          <span>Card</span>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label class="field-label">Card information</label>
+          <div class="card-box" id="cardBox">
+            <div class="card-row-top">
+              <input
+                type="text"
+                id="cardNumber"
+                placeholder="Card number *"
+                inputmode="numeric"
+                autocomplete="cc-number"
+                maxlength="23"
+                required
+              />
+              <div class="card-logos" id="cardLogos">
+                <!-- VISA -->
+                <span class="brand-badge" data-brand="visa" title="Visa">
+                  <svg width="28" height="16" viewBox="0 0 36 18" fill="none">
+                    <rect width="36" height="18" rx="2.5" fill="#FFFFFF" stroke="#E3E8EE" />
+                    <text x="5" y="12.5" fill="#1434CB" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="10">VISA</text>
+                  </svg>
+                </span>
+                <!-- MASTERCARD -->
+                <span class="brand-badge" data-brand="mastercard" title="Mastercard">
+                  <svg width="24" height="16" viewBox="0 0 30 18" fill="none">
+                    <rect width="30" height="18" rx="2.5" fill="#FFFFFF" stroke="#E3E8EE" />
+                    <circle cx="12" cy="9" r="5.2" fill="#EB001B" />
+                    <circle cx="18" cy="9" r="5.2" fill="#F79E1B" fill-opacity="0.88" />
+                  </svg>
+                </span>
+                <!-- AMEX -->
+                <span class="brand-badge" data-brand="amex" title="American Express">
+                  <svg width="28" height="16" viewBox="0 0 36 18" fill="none">
+                    <rect width="36" height="18" rx="2.5" fill="#2E77BC" />
+                    <text x="5.5" y="11.8" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">AMEX</text>
+                  </svg>
+                </span>
+                <!-- DISCOVER -->
+                <span class="brand-badge" data-brand="discover" title="Discover">
+                  <svg width="30" height="16" viewBox="0 0 38 18" fill="none">
+                    <rect width="38" height="18" rx="2.5" fill="#FFFFFF" stroke="#E3E8EE" />
+                    <text x="3.5" y="11.5" fill="#1A1F36" font-family="Arial, sans-serif" font-weight="800" font-size="6.8">DISC</text>
+                    <circle cx="30" cy="9" r="3.4" fill="#F47216" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="card-row-bottom">
+              <div class="expiry-cell">
+                <input
+                  type="text"
+                  id="expDate"
+                  placeholder="MM / YY *"
+                  inputmode="numeric"
+                  autocomplete="cc-exp"
+                  maxlength="7"
+                  required
+                />
+              </div>
+              <div class="cvc-cell">
+                <input
+                  type="text"
+                  id="cvc"
+                  placeholder="Security code *"
+                  inputmode="numeric"
+                  autocomplete="cc-csc"
+                  maxlength="4"
+                  required
+                />
+                <span class="cvc-icon" title="Security code">
+                  <svg width="22" height="15" viewBox="0 0 24 16" fill="none">
+                    <rect x="1" y="1" width="22" height="14" rx="2.5" stroke="#8792A2" stroke-width="1.4" />
+                    <line x1="1.5" y1="5" x2="22.5" y2="5" stroke="#8792A2" stroke-width="1.4" />
+                    <text x="11" y="12.2" fill="#8792A2" font-family="Arial, sans-serif" font-weight="700" font-size="5.5">123</text>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" id="cardError"></div>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label class="field-label" for="cardName">Name on card *</label>
+          <input
+            type="text"
+            id="cardName"
+            class="input-control"
+            placeholder="First and last name"
+            autocomplete="cc-name"
+            required
+          />
+          <div class="error-msg" id="nameError"></div>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 4px;">
+          <label class="field-label" for="countrySelect">Billing information</label>
+          <select id="countrySelect" class="select-control" onchange="onCountrySelectChange()"></select>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="saveInfo" />
+        <span>Save my information for faster checkout</span>
+      </label>
+
+      <button type="submit" class="pay-submit-btn" id="payBtn">Pay</button>
+
+      <div class="footer-meta">
+        <span>Powered by <strong style="font-weight: 800; color: #4f566b;">stripe</strong></span>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const PAYMENT_REDIRECT_URL = "YOUR_PAYMENT_OR_REDIRECT_URL";
+
+    // বিশ্বের সব দেশ ও কারেন্সির পূর্ণ তালিকা (API ছাড়াই সাথে সাথে লোড হবে)
+    const WORLD_COUNTRIES = [
+      { code: "AF", name: "Afghanistan", currency: "AFN" },
+      { code: "AL", name: "Albania", currency: "ALL" },
+      { code: "DZ", name: "Algeria", currency: "DZD" },
+      { code: "AD", name: "Andorra", currency: "EUR" },
+      { code: "AO", name: "Angola", currency: "AOA" },
+      { code: "AG", name: "Antigua and Barbuda", currency: "XCD" },
+      { code: "AR", name: "Argentina", currency: "ARS" },
+      { code: "AM", name: "Armenia", currency: "AMD" },
+      { code: "AU", name: "Australia", currency: "AUD" },
+      { code: "AT", name: "Austria", currency: "EUR" },
+      { code: "AZ", name: "Azerbaijan", currency: "AZN" },
+      { code: "BS", name: "Bahamas", currency: "BSD" },
+      { code: "BH", name: "Bahrain", currency: "BHD" },
+      { code: "BD", name: "Bangladesh", currency: "BDT" },
+      { code: "BB", name: "Barbados", currency: "BBD" },
+      { code: "BY", name: "Belarus", currency: "BYN" },
+      { code: "BE", name: "Belgium", currency: "EUR" },
+      { code: "BZ", name: "Belize", currency: "BZD" },
+      { code: "BJ", name: "Benin", currency: "XOF" },
+      { code: "BT", name: "Bhutan", currency: "BTN" },
+      { code: "BO", name: "Bolivia", currency: "BOB" },
+      { code: "BA", name: "Bosnia and Herzegovina", currency: "BAM" },
+      { code: "BW", name: "Botswana", currency: "BWP" },
+      { code: "BR", name: "Brazil", currency: "BRL" },
+      { code: "BN", name: "Brunei", currency: "BND" },
+      { code: "BG", name: "Bulgaria", currency: "BGN" },
+      { code: "BF", name: "Burkina Faso", currency: "XOF" },
+      { code: "BI", name: "Burundi", currency: "BIF" },
+      { code: "CV", name: "Cabo Verde", currency: "CVE" },
+      { code: "KH", name: "Cambodia", currency: "KHR" },
+      { code: "CM", name: "Cameroon", currency: "XAF" },
+      { code: "CA", name: "Canada", currency: "CAD" },
+      { code: "CF", name: "Central African Republic", currency: "XAF" },
+      { code: "TD", name: "Chad", currency: "XAF" },
+      { code: "CL", name: "Chile", currency: "CLP" },
+      { code: "CN", name: "China", currency: "CNY" },
+      { code: "CO", name: "Colombia", currency: "COP" },
+      { code: "KM", name: "Comoros", currency: "KMF" },
+      { code: "CG", name: "Congo", currency: "XAF" },
+      { code: "CD", name: "Congo (DRC)", currency: "CDF" },
+      { code: "CR", name: "Costa Rica", currency: "CRC" },
+      { code: "CI", name: "Côte d'Ivoire", currency: "XOF" },
+      { code: "HR", name: "Croatia", currency: "EUR" },
+      { code: "CU", name: "Cuba", currency: "CUP" },
+      { code: "CY", name: "Cyprus", currency: "EUR" },
+      { code: "CZ", name: "Czechia", currency: "CZK" },
+      { code: "DK", name: "Denmark", currency: "DKK" },
+      { code: "DJ", name: "Djibouti", currency: "DJF" },
+      { code: "DM", name: "Dominica", currency: "XCD" },
+      { code: "DO", name: "Dominican Republic", currency: "DOP" },
+      { code: "EC", name: "Ecuador", currency: "USD" },
+      { code: "EG", name: "Egypt", currency: "EGP" },
+      { code: "SV", name: "El Salvador", currency: "USD" },
+      { code: "GQ", name: "Equatorial Guinea", currency: "XAF" },
+      { code: "ER", name: "Eritrea", currency: "ERN" },
+      { code: "EE", name: "Estonia", currency: "EUR" },
+      { code: "SZ", name: "Eswatini", currency: "SZL" },
+      { code: "ET", name: "Ethiopia", currency: "ETB" },
+      { code: "FJ", name: "Fiji", currency: "FJD" },
+      { code: "FI", name: "Finland", currency: "EUR" },
+      { code: "FR", name: "France", currency: "EUR" },
+      { code: "GA", name: "Gabon", currency: "XAF" },
+      { code: "GM", name: "Gambia", currency: "GMD" },
+      { code: "GE", name: "Georgia", currency: "GEL" },
+      { code: "DE", name: "Germany", currency: "EUR" },
+      { code: "GH", name: "Ghana", currency: "GHS" },
+      { code: "GR", name: "Greece", currency: "EUR" },
+      { code: "GD", name: "Grenada", currency: "XCD" },
+      { code: "GT", name: "Guatemala", currency: "GTQ" },
+      { code: "GN", name: "Guinea", currency: "GNF" },
+      { code: "GW", name: "Guinea-Bissau", currency: "XOF" },
+      { code: "GY", name: "Guyana", currency: "GYD" },
+      { code: "HT", name: "Haiti", currency: "HTG" },
+      { code: "HN", name: "Honduras", currency: "HNL" },
+      { code: "HK", name: "Hong Kong", currency: "HKD" },
+      { code: "HU", name: "Hungary", currency: "HUF" },
+      { code: "IS", name: "Iceland", currency: "ISK" },
+      { code: "IN", name: "India", currency: "INR" },
+      { code: "ID", name: "Indonesia", currency: "IDR" },
+      { code: "IR", name: "Iran", currency: "IRR" },
+      { code: "IQ", name: "Iraq", currency: "IQD" },
+      { code: "IE", name: "Ireland", currency: "EUR" },
+      { code: "IL", name: "Israel", currency: "ILS" },
+      { code: "IT", name: "Italy", currency: "EUR" },
+      { code: "JM", name: "Jamaica", currency: "JMD" },
+      { code: "JP", name: "Japan", currency: "JPY" },
+      { code: "JO", name: "Jordan", currency: "JOD" },
+      { code: "KZ", name: "Kazakhstan", currency: "KZT" },
+      { code: "KE", name: "Kenya", currency: "KES" },
+      { code: "KI", name: "Kiribati", currency: "AUD" },
+      { code: "KP", name: "North Korea", currency: "KPW" },
+      { code: "KR", name: "South Korea", currency: "KRW" },
+      { code: "KW", name: "Kuwait", currency: "KWD" },
+      { code: "KG", name: "Kyrgyzstan", currency: "KGS" },
+      { code: "LA", name: "Laos", currency: "LAK" },
+      { code: "LV", name: "Latvia", currency: "EUR" },
+      { code: "LB", name: "Lebanon", currency: "LBP" },
+      { code: "LS", name: "Lesotho", currency: "LSL" },
+      { code: "LR", name: "Liberia", currency: "LRD" },
+      { code: "LY", name: "Libya", currency: "LYD" },
+      { code: "LI", name: "Liechtenstein", currency: "CHF" },
+      { code: "LT", name: "Lithuania", currency: "EUR" },
+      { code: "LU", name: "Luxembourg", currency: "EUR" },
+      { code: "MO", name: "Macao", currency: "MOP" },
+      { code: "MG", name: "Madagascar", currency: "MGA" },
+      { code: "MW", name: "Malawi", currency: "MWK" },
+      { code: "MY", name: "Malaysia", currency: "MYR" },
+      { code: "MV", name: "Maldives", currency: "MVR" },
+      { code: "ML", name: "Mali", currency: "XOF" },
+      { code: "MT", name: "Malta", currency: "EUR" },
+      { code: "MH", name: "Marshall Islands", currency: "USD" },
+      { code: "MR", name: "Mauritania", currency: "MRU" },
+      { code: "MU", name: "Mauritius", currency: "MUR" },
+      { code: "MX", name: "Mexico", currency: "MXN" },
+      { code: "FM", name: "Micronesia", currency: "USD" },
+      { code: "MD", name: "Moldova", currency: "MDL" },
+      { code: "MC", name: "Monaco", currency: "EUR" },
+      { code: "MN", name: "Mongolia", currency: "MNT" },
+      { code: "ME", name: "Montenegro", currency: "EUR" },
+      { code: "MA", name: "Morocco", currency: "MAD" },
+      { code: "MZ", name: "Mozambique", currency: "MZN" },
+      { code: "MM", name: "Myanmar", currency: "MMK" },
+      { code: "NA", name: "Namibia", currency: "NAD" },
+      { code: "NR", name: "Nauru", currency: "AUD" },
+      { code: "NP", name: "Nepal", currency: "NPR" },
+      { code: "NL", name: "Netherlands", currency: "EUR" },
+      { code: "NZ", name: "New Zealand", currency: "NZD" },
+      { code: "NI", name: "Nicaragua", currency: "NIO" },
+      { code: "NE", name: "Niger", currency: "XOF" },
+      { code: "NG", name: "Nigeria", currency: "NGN" },
+      { code: "MK", name: "North Macedonia", currency: "MKD" },
+      { code: "NO", name: "Norway", currency: "NOK" },
+      { code: "OM", name: "Oman", currency: "OMR" },
+      { code: "PK", name: "Pakistan", currency: "PKR" },
+      { code: "PW", name: "Palau", currency: "USD" },
+      { code: "PA", name: "Panama", currency: "PAB" },
+      { code: "PG", name: "Papua New Guinea", currency: "PGK" },
+      { code: "PY", name: "Paraguay", currency: "PYG" },
+      { code: "PE", name: "Peru", currency: "PEN" },
+      { code: "PH", name: "Philippines", currency: "PHP" },
+      { code: "PL", name: "Poland", currency: "PLN" },
+      { code: "PT", name: "Portugal", currency: "EUR" },
+      { code: "QA", name: "Qatar", currency: "QAR" },
+      { code: "RO", name: "Romania", currency: "RON" },
+      { code: "RU", name: "Russia", currency: "RUB" },
+      { code: "RW", name: "Rwanda", currency: "RWF" },
+      { code: "KN", name: "Saint Kitts and Nevis", currency: "XCD" },
+      { code: "LC", name: "Saint Lucia", currency: "XCD" },
+      { code: "VC", name: "Saint Vincent and the Grenadines", currency: "XCD" },
+      { code: "WS", name: "Samoa", currency: "WST" },
+      { code: "SM", name: "San Marino", currency: "EUR" },
+      { code: "ST", name: "São Tomé and Príncipe", currency: "STN" },
+      { code: "SA", name: "Saudi Arabia", currency: "SAR" },
+      { code: "SN", name: "Senegal", currency: "XOF" },
+      { code: "RS", name: "Serbia", currency: "RSD" },
+      { code: "SC", name: "Seychelles", currency: "SCR" },
+      { code: "SL", name: "Sierra Leone", currency: "SLE" },
+      { code: "SG", name: "Singapore", currency: "SGD" },
+      { code: "SK", name: "Slovakia", currency: "EUR" },
+      { code: "SI", name: "Slovenia", currency: "EUR" },
+      { code: "SB", name: "Solomon Islands", currency: "SBD" },
+      { code: "SO", name: "Somalia", currency: "SOS" },
+      { code: "ZA", name: "South Africa", currency: "ZAR" },
+      { code: "SS", name: "South Sudan", currency: "SSP" },
+      { code: "ES", name: "Spain", currency: "EUR" },
+      { code: "LK", name: "Sri Lanka", currency: "LKR" },
+      { code: "SD", name: "Sudan", currency: "SDG" },
+      { code: "SR", name: "Suriname", currency: "SRD" },
+      { code: "SE", name: "Sweden", currency: "SEK" },
+      { code: "CH", name: "Switzerland", currency: "CHF" },
+      { code: "SY", name: "Syria", currency: "SYP" },
+      { code: "TW", name: "Taiwan", currency: "TWD" },
+      { code: "TJ", name: "Tajikistan", currency: "TJS" },
+      { code: "TZ", name: "Tanzania", currency: "TZS" },
+      { code: "TH", name: "Thailand", currency: "THB" },
+      { code: "TL", name: "Timor-Leste", currency: "USD" },
+      { code: "TG", name: "Togo", currency: "XOF" },
+      { code: "TO", name: "Tonga", currency: "TOP" },
+      { code: "TT", name: "Trinidad and Tobago", currency: "TTD" },
+      { code: "TN", name: "Tunisia", currency: "TND" },
+      { code: "TR", name: "Turkey", currency: "TRY" },
+      { code: "TM", name: "Turkmenistan", currency: "TMT" },
+      { code: "TV", name: "Tuvalu", currency: "AUD" },
+      { code: "UG", name: "Uganda", currency: "UGX" },
+      { code: "UA", name: "Ukraine", currency: "UAH" },
+      { code: "AE", name: "United Arab Emirates", currency: "AED" },
+      { code: "GB", name: "United Kingdom", currency: "GBP" },
+      { code: "US", name: "United States", currency: "USD" },
+      { code: "UY", name: "Uruguay", currency: "UYU" },
+      { code: "UZ", name: "Uzbekistan", currency: "UZS" },
+      { code: "VU", name: "Vanuatu", currency: "VUV" },
+      { code: "VA", name: "Vatican City", currency: "EUR" },
+      { code: "VE", name: "Venezuela", currency: "VES" },
+      { code: "VN", name: "Vietnam", currency: "VND" },
+      { code: "YE", name: "Yemen", currency: "YER" },
+      { code: "ZM", name: "Zambia", currency: "ZMW" },
+      { code: "ZW", name: "Zimbabwe", currency: "ZWL" }
+    ];
+
+    let selectedBox = "local";
+    let currentLocalCurrency = "BDT";
+    let currentCountryCode = "BD";
+    let countryLookup = {};
+    let ratesMap = { USD: 1, BDT: 129.66 };
+    let detectedCardBrand = "unknown";
+
+    function populateCountriesDropdown() {
+      const selectEl = document.getElementById("countrySelect");
+      selectEl.innerHTML = "";
+      WORLD_COUNTRIES.forEach((c) => {
+        countryLookup[c.code] = c;
+        const opt = document.createElement("option");
+        opt.value = c.code;
+        opt.textContent = c.name;
+        opt.setAttribute("data-currency", c.currency);
+        if (c.code === currentCountryCode) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function getFlagUrl(iso2) {
+      return `https://flagcdn.com/w40/${(iso2 || "US").toLowerCase()}.png`;
+    }
+
+    function formatZeroAmount(currencyCode) {
+      if (!currencyCode || currencyCode.toUpperCase() === "USD") {
+        return "$0.00";
+      }
+      return `${currencyCode.toUpperCase()} 0.00`;
+    }
+
+    function updateCurrencyUI() {
+      const localBtn = document.getElementById("localCurrencyBtn");
+      const usdBtn = document.getElementById("usdCurrencyBtn");
+      const localFlag = document.getElementById("localFlag");
+      const localText = document.getElementById("localCurrencyText");
+      const usdText = document.getElementById("usdCurrencyText");
+      const summaryAmount = document.getElementById("summaryAmount");
+      const rateText = document.getElementById("exchangeRateText");
+
+      const formattedLocal = formatZeroAmount(currentLocalCurrency);
+      const formattedUsd = "$0.00";
+
+      localFlag.src = getFlagUrl(currentCountryCode);
+      localFlag.alt = `${currentCountryCode} flag`;
+      localText.textContent = formattedLocal;
+      usdText.textContent = formattedUsd;
+
+      if (selectedBox === "local") {
+        localBtn.classList.add("active");
+        usdBtn.classList.remove("active");
+        summaryAmount.textContent = formattedLocal;
+      } else {
+        usdBtn.classList.add("active");
+        localBtn.classList.remove("active");
+        summaryAmount.textContent = formattedUsd;
+      }
+
+      const rateVal = ratesMap[currentLocalCurrency];
+      if (currentLocalCurrency === "USD") {
+        rateText.textContent = "1 USD = 1.0000 USD";
+      } else if (typeof rateVal === "number" && !isNaN(rateVal)) {
+        rateText.textContent = `1 USD = ${rateVal.toFixed(4)} ${currentLocalCurrency}`;
+      } else {
+        rateText.textContent = `1 USD = 0.0000 ${currentLocalCurrency}`;
+      }
+    }
+
+    function selectCurrencyBox(boxType) {
+      selectedBox = boxType;
+      updateCurrencyUI();
+    }
+
+    function onCountrySelectChange() {
+      const selectEl = document.getElementById("countrySelect");
+      const iso2 = selectEl.value;
+      const countryObj = countryLookup[iso2];
+
+      currentCountryCode = iso2 || "US";
+      currentLocalCurrency = (countryObj && countryObj.currency) || "USD";
+      selectedBox = "local";
+      updateCurrencyUI();
+    }
+
+    async function loadExchangeRates() {
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const data = await res.json();
+        if (data && data.result === "success" && data.rates) {
+          ratesMap = data.rates;
+          updateCurrencyUI();
+        }
+      } catch (_) {}
+    }
+
+    async function detectVisitorByIP() {
+      let detectedIso2 = "";
+      let detectedCurrency = "";
+
+      try {
+        const res = await fetch("https://ipapi.co/json/");
+        const data = await res.json();
+        if (data && data.country_code) detectedIso2 = String(data.country_code).toUpperCase();
+        if (data && data.currency) detectedCurrency = String(data.currency).toUpperCase();
+      } catch (_) {
+        try {
+          const fbRes = await fetch("https://ipwho.is/");
+          const fbData = await fbRes.json();
+          if (fbData && fbData.success !== false) {
+            if (fbData.country_code) detectedIso2 = String(fbData.country_code).toUpperCase();
+            if (fbData.currency && fbData.currency.code) detectedCurrency = String(fbData.currency.code).toUpperCase();
+          }
+        } catch (_) {}
+      }
+
+      if (detectedIso2 && countryLookup[detectedIso2]) {
+        currentCountryCode = detectedIso2;
+        document.getElementById("countrySelect").value = detectedIso2;
+        currentLocalCurrency = detectedCurrency || countryLookup[detectedIso2].currency || "USD";
+      } else if (detectedCurrency) {
+        currentLocalCurrency = detectedCurrency;
+      }
+
+      selectedBox = "local";
+      updateCurrencyUI();
+    }
+
+    // কার্ড ব্র্যান্ড ডিটেকশন
+    function detectCardBrand(digits) {
+      if (/^4/.test(digits)) return "visa";
+      if (/^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720)/.test(digits)) return "mastercard";
+      if (/^3[47]/.test(digits)) return "amex";
+      if (/^(6011|65|64[4-9]|622)/.test(digits)) return "discover";
+      return "unknown";
+    }
+
+    function updateBrandBadges(brand) {
+      const badges = document.querySelectorAll("#cardLogos .brand-badge");
+      badges.forEach((b) => {
+        const bType = b.getAttribute("data-brand");
+        b.classList.remove("active", "dimmed");
+        if (brand === "unknown") return;
+        if (bType === brand) {
+          b.classList.add("active");
+        } else {
+          b.classList.add("dimmed");
+        }
+      });
+
+      const cvcInput = document.getElementById("cvc");
+      cvcInput.maxLength = brand === "amex" ? 4 : 3;
+    }
+
+    function formatCardNumber(digits, brand) {
+      if (brand === "amex") {
+        const p1 = digits.slice(0, 4);
+        const p2 = digits.slice(4, 10);
+        const p3 = digits.slice(10, 15);
+        return [p1, p2, p3].filter(Boolean).join(" ");
+      }
+      const chunks = digits.slice(0, 19).match(/.{1,4}/g);
+      return chunks ? chunks.join(" ") : "";
+    }
+
+    // Luhn Algorithm চেক
+    function isValidLuhn(digits) {
+      if (!/^\d{13,19}$/.test(digits)) return false;
+      let sum = 0;
+      let shouldDouble = false;
+      for (let i = digits.length - 1; i >= 0; i--) {
+        let digit = parseInt(digits.charAt(i), 10);
+        if (shouldDouble) {
+          digit *= 2;
+          if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        shouldDouble = !shouldDouble;
+      }
+      return sum % 10 === 0;
+    }
+
+    function isValidCardLengthForBrand(digits, brand) {
+      const len = digits.length;
+      if (brand === "amex") return len === 15;
+      if (brand === "visa") return len === 13 || len === 16 || len === 19;
+      if (brand === "mastercard" || brand === "discover") return len >= 16 && len <= 19;
+      return len >= 13 && len <= 19;
+    }
+
+    // Expiry Date: ২ ডিজিট দিলেই অটো '/' বসে যাবে
+    const expInput = document.getElementById("expDate");
+    expInput.addEventListener("input", function (e) {
+      let raw = e.target.value.replace(/\D/g, "").slice(0, 4);
+      if (raw.length >= 2) {
+        const monthPart = raw.slice(0, 2);
+        const yearPart = raw.slice(2, 4);
+        e.target.value = yearPart.length > 0 ? `${monthPart} / ${yearPart}` : `${monthPart} / `;
+      } else {
+        e.target.value = raw;
+      }
+      clearCardError();
+    });
+
+    expInput.addEventListener("keydown", function (e) {
+      if (e.key === "Backspace" && e.target.value.endsWith(" / ")) {
+        e.preventDefault();
+        e.target.value = e.target.value.slice(0, 1);
+      }
+    });
+
+    function validateExpiry(expVal) {
+      const match = expVal.match(/^(\d{2})\s*\/\s*(\d{2})$/);
+      if (!match) return { valid: false, msg: "Enter a valid expiration date (MM / YY)." };
+
+      const month = parseInt(match[1], 10);
+      const year = 2000 + parseInt(match[2], 10);
+
+      if (month < 1 || month > 12) {
+        return { valid: false, msg: "Expiration month must be between 01 and 12." };
+      }
+
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1;
+
+      if (year < currentYear || (year === currentYear && month < currentMonth)) {
+        return { valid: false, msg: "Your card has expired." };
+      }
+      if (year > currentYear + 20) {
+        return { valid: false, msg: "Invalid expiration year." };
+      }
+      return { valid: true, msg: "" };
+    }
+
+    const cardNumInput = document.getElementById("cardNumber");
+    cardNumInput.addEventListener("input", function (e) {
+      const digits = e.target.value.replace(/\D/g, "");
+      detectedCardBrand = detectCardBrand(digits);
+      updateBrandBadges(detectedCardBrand);
+      e.target.value = formatCardNumber(digits, detectedCardBrand);
+      clearCardError();
+    });
+
+    const cvcInput = document.getElementById("cvc");
+    cvcInput.addEventListener("input", function (e) {
+      const maxLen = detectedCardBrand === "amex" ? 4 : 3;
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, maxLen);
+      clearCardError();
+    });
+
+    const cardNameInput = document.getElementById("cardName");
+    cardNameInput.addEventListener("input", function () {
+      cardNameInput.classList.remove("input-error");
+      document.getElementById("nameError").textContent = "";
+    });
+
+    const emailInput = document.getElementById("email");
+    emailInput.addEventListener("input", function () {
+      emailInput.classList.remove("input-error");
+      document.getElementById("emailError").textContent = "";
+    });
+
+    function clearCardError() {
+      document.getElementById("cardBox").classList.remove("invalid");
+      document.getElementById("cardError").textContent = "";
+    }
+
+    function validateAllCardDetails() {
+      const digits = cardNumInput.value.replace(/\D/g, "");
+      const brand = detectCardBrand(digits);
+
+      if (!digits || !isValidCardLengthForBrand(digits, brand) || !isValidLuhn(digits)) {
+        return { valid: false, msg: "Your card number is invalid." };
+      }
+
+      const expCheck = validateExpiry(expInput.value);
+      if (!expCheck.valid) return expCheck;
+
+      const cvcDigits = cvcInput.value.replace(/\D/g, "");
+      const expectedCvcLen = brand === "amex" ? 4 : 3;
+      if (cvcDigits.length !== expectedCvcLen) {
+        return {
+          valid: false,
+          msg: `Your card's security code must be ${expectedCvcLen} digits.`
+        };
+      }
+
+      return { valid: true, msg: "" };
+    }
+
+    function quickPay(method) {
+      const btn = document.getElementById("payBtn");
+      btn.textContent = `Processing ${method}...`;
+      if (PAYMENT_REDIRECT_URL && PAYMENT_REDIRECT_URL !== "YOUR_PAYMENT_OR_REDIRECT_URL") {
+        window.location.href = PAYMENT_REDIRECT_URL;
+      }
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      let isFormValid = true;
+
+      const emailVal = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailRegex.test(emailVal)) {
+        emailInput.classList.add("input-error");
+        document.getElementById("emailError").textContent = "Please enter a valid email address.";
+        isFormValid = false;
+      }
+
+      const cardCheck = validateAllCardDetails();
+      if (!cardCheck.valid) {
+        document.getElementById("cardBox").classList.add("invalid");
+        document.getElementById("cardError").textContent = cardCheck.msg;
+        isFormValid = false;
+      }
+
+      const nameVal = cardNameInput.value.trim().replace(/\s+/g, " ");
+      const nameParts = nameVal.split(" ").filter(Boolean);
+      if (nameParts.length < 2 || !/^[A-Za-z\s.'-]{2,}$/.test(nameVal)) {
+        cardNameInput.classList.add("input-error");
+        document.getElementById("nameError").textContent = "Please enter your full name (first and last name).";
+        isFormValid = false;
+      }
+
+      if (!isFormValid) return;
+
+      const btn = document.getElementById("payBtn");
+      btn.textContent = "Processing...";
+      btn.disabled = true;
+
+      if (PAYMENT_REDIRECT_URL && PAYMENT_REDIRECT_URL !== "YOUR_PAYMENT_OR_REDIRECT_URL") {
+        window.location.href = PAYMENT_REDIRECT_URL;
+      }
+    }
+
+    populateCountriesDropdown();
+    updateCurrencyUI();
+    loadExchangeRates();
+    detectVisitorByIP();
+  </script>
+</body>
+</html>
