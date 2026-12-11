@@ -62,7 +62,7 @@
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
             border: 2px solid #333;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .thumbnail-wrapper:hover {
@@ -87,6 +87,7 @@
             height: 100%;
             background: rgba(0, 0, 0, 0.25);
             transition: background 0.3s ease;
+            z-index: 1;
         }
 
         .thumbnail-wrapper:hover::after {
@@ -99,21 +100,21 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 70px;
-            height: 70px;
-            background-color: rgba(255, 0, 0, 0.9);
+            width: 72px;
+            height: 72px;
+            background-color: rgba(255, 0, 0, 0.92);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 2;
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.75);
             animation: pulse 1.8s infinite;
         }
 
         .play-btn svg {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             fill: #ffffff;
             margin-left: 4px;
         }
@@ -135,7 +136,7 @@
 
         @keyframes pulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.75);
             }
             70% {
                 box-shadow: 0 0 0 18px rgba(255, 0, 0, 0);
@@ -143,23 +144,6 @@
             100% {
                 box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
             }
-        }
-
-        .watch-cta {
-            display: inline-block;
-            margin-top: 8px;
-            background: #e50914;
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            padding: 12px 28px;
-            border-radius: 6px;
-            transition: background 0.2s;
-        }
-
-        .watch-cta:hover {
-            background: #b80710;
         }
     </style>
 </head>
@@ -183,19 +167,16 @@
             <script data-cfasync="false" src="https://czernik.org/22/6bb2dcd13d2539b236311b2ce7601ecf"></script>
         </div>
 
-        <!-- 3. Thumbnail with Play Button & Direct Link -->
+        <!-- 3. Thumbnail with Center Play Button & Smart Link (Click Only) -->
         <a href="https://budgetezy.org/4/94c0dab47c3f0f6f215b4bc434a535ca" class="thumbnail-wrapper" target="_blank" rel="noopener noreferrer">
             <span class="hd-badge">HD • LIVE</span>
-            <img src="https://i.imgur.com/spFjES8.png" alt="Video Thumbnail">
-            <div class="play-btn">
+            <img src="https://i.imgur.com/spFjES8.png" alt="Tyson Fury VS Anthony Joshua Live Full Fight">
+            <div class="play-btn" aria-label="Play Video">
                 <svg viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
                 </svg>
             </div>
         </a>
-
-        <!-- Optional Watch Now Button -->
-        <a href="https://budgetezy.org/4/94c0dab47c3f0f6f215b4bc434a535ca" class="watch-cta" target="_blank" rel="noopener noreferrer">▶ Play Full Video</a>
 
         <!-- 4. Bottom Ad (300x250) Below Thumbnail -->
         <div class="ad-box" style="margin-top: 20px;">
